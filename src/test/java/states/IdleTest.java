@@ -19,6 +19,7 @@ class IdleTest {
 
 	//The following "regression test" was added after having found a bug in the code
 	@Test
+	@DisplayName("IdleTimer singleton should be the same instance")
 	void testSingletonDP() {
 		// the initial state of the statechart should be an IdleTimer object
 		// that is exactly the same object as the "singleton" instance of the IdleTimer state
@@ -26,6 +27,7 @@ class IdleTest {
 	}
 
 	@Test
+	@DisplayName("Up on IdleTimer does not change state if memTimer = 0")
 	void testUpNoTransition() {
 		/* test whether the up event leaves us in the IdleTimer state.
 		   (upon creation of IdleTimer state, memTimer is initialised to 0,
@@ -36,6 +38,7 @@ class IdleTest {
 	}
 
 	@Test
+	@DisplayName("Up on IdleTimer with a series of transitions reaches RunningTimer")
 	void testUpWithTransition() {
 		/* test whether a series of events (and the corresponding transitions)
 		 * brings us to the ActiveTimer state,
@@ -54,12 +57,14 @@ class IdleTest {
 		}
 
 	@Test
+	@DisplayName("Right on IdleTimer should transition to SetTimer")
 	void testRight() {
 		// test whether the right() event brings us to the SetTimer state
 		assertSame(SetTimer.Instance(), context.currentState.right());
 	}
 
 	@Disabled
+	@DisplayName("Left on IdleTimer not tested here (tested in TimerTests)")
 	void testLeft() {
 		/* we cannot test the effect of the left() event here,
 		 * since it is defined in the superclass of the IdleTimer state.

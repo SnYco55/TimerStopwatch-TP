@@ -21,6 +21,7 @@ class TestTimerLabels extends TestGUIAbstract {
 		assertEquals(g.b3.getText(),c.getRightText(),"button 3 for state " + stateName);
 	}
 	@Test
+	@DisplayName("All timer labels are correct for all states")
 	void testIdleTimerLabels() {
 		assertTimerLabels(IdleTimer.Instance());
 		assertTimerLabels(PausedTimer.Instance());
@@ -30,6 +31,7 @@ class TestTimerLabels extends TestGUIAbstract {
 	}
 
    @Test
+   @DisplayName("Initial Timer buttons and labels are correct")
    void testTimerButtonLabels1() {
 		g.updateUI(c);
 		assertEquals("change mode",g.b1.getText());
@@ -41,6 +43,7 @@ class TestTimerLabels extends TestGUIAbstract {
 	};
 
 	@Test
+	@DisplayName("Timer buttons and labels after right click are correct")
 	void testTimerButtonLabels2() {
 		c.right(); //simulate clicking on the left button
 		g.updateUI(c); //apply the effect on the user interface
@@ -53,6 +56,7 @@ class TestTimerLabels extends TestGUIAbstract {
 	}
 
 	@Test
+	@DisplayName("Stopwatch buttons after initial left click are correct")
 	void testStopwatchButtonLabels1() {
 		c.left(); //simulate clicking on the left button
 		g.updateUI(c); //apply the effect on the user interface
@@ -62,6 +66,7 @@ class TestTimerLabels extends TestGUIAbstract {
 	}
 
 	@Test
+	@DisplayName("Stopwatch buttons after left click then up click are correct")
 	void testStopwatchButtonLabels2() {
 		c.left(); //simulate clicking on the left button
 		c.up(); //simulate clicking on the right button
